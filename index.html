@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> ProTech Your Health </title>
+    <style>
+        :root { 
+            --primary: #0284c7; 
+            --accent: #f43f5e;
+            --glass: rgba(255, 255, 255, 0.95);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+        }
+        
+        body { 
+            font-family: 'Inter', -apple-system, sans-serif; 
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+            color: var(--text-main); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .app-container { 
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem; 
+            border-radius: 32px; 
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1); 
+            width: 100%; 
+            max-width: 480px; 
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* HEADER */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        /* URGENT ALERT - MORE REFINED */
+        .fda-alert {
+            background-color: #fff1f2;
+            border-left: 5px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fda-alert::before {
+            content: "!";
+            position: absolute;
+            right: -10px;
+            top: -10px;
+            font-size: 5rem;
+            font-weight: 900;
+            color: rgba(244, 63, 94, 0.05);
+        }
+
+        .fda-alert b {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent);
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .fda-alert p {
+            font-weight: 700;
+            font-size: 1.05rem;
+            line-height: 1.5;
+            margin: 0;
+            color: #881337;
+        }
+
+        /* INFO CARDS */
+        .card {
+            background: #f8fafc;
+            padding: 1.25rem;
+            border-radius: 16px;
+            margin-bottom: 15px;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        .label {
+            font-weight: 700;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* LIST STYLING */
+        .list-group {
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: #334155;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        /* STATUS FOOTER */
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px solid #f1f5f9;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1> ProTech Your Health </h1>
+    </header>
+
+    <div class="fda-alert">
+        <b>⚠️ URGENT SAFETY ALERT</b>
+        <p>The FDA has detected NDMA in batches by “GlobalPharma Labs”. DO NOT STOP taking the pill today, but bring your bottle to the pharmacy for a free swap.</p>
+    </div>
+
+    <div class="card">
+        <span class="label">Medication</span>
+        <span class="value">Valsartan (Generic)</span>
+    </div>
+
+    <div class="card">
+        <span class="label">Dose & Schedule</span>
+        <span class="value">160 mg — Twice Daily</span>
+        <div class="list-group">
+            <div class="list-item"><span class="dot"></span> 8:00 AM (Morning)</div>
+            <div class="list-item"><span class="dot"></span> 8:00 PM (Evening)</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <span class="label"> How to take it? </span>
+        <div class="list-group">
+            <div class="list-item"><span class="dot"></span> Take with or without food</div>
+            <div class="list-item"><span class="dot"></span> Swallow whole with room-temp water</div>
+            <div class="list-item" style="color: var(--accent); font-weight: 700;">
+                <span class="dot" style="background: var(--accent);"></span> No cold water
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Active Monitoring • 8am & 8pm Notifications
+    </div>
+</div>
+
+<script>
+    // Permission and Notification logic stays the same
+    window.addEventListener('load', () => { if (Notification.permission !== "granted") Notification.requestPermission(); });
+    
+    setInterval(() => {
+        const now = new Date();
+        if (now.getMinutes() === 0 && (now.getHours() === 8 || now.getHours() === 20)) {
+            new Notification("Alert!", {
+                body: "Check your heart medicine bottle. Prepare for a possible refill, if run out.",
+                icon: "https://cdn-icons-png.flaticon.com/512/822/822143.png"
+            });
+        }
+    }, 60000);
+</script>
+
+</body>
+</html>
